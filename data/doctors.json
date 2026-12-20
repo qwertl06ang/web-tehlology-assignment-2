@@ -1,0 +1,112 @@
+[
+  {
+    "id": "14a0c101-7b31-4c9a-9f11-254165000001",
+    "fullName": "Dr. Aliakbar Adilzhan (Student ID: 254165)",
+    "specialty": "cardiology",
+    "experienceYears": 12,
+    "room": "101A",
+    "workingDays": ["Mon", "Wed", "Fri"],
+    "slotMinutes": 30,
+    "createdAt": "2026-12-15T08:30:00.000Z",
+    "updatedAt": "2026-12-15T08:30:00.000Z"
+  },
+  {
+    "id": "14a0c102-7b31-4c9a-9f11-254165000002",
+    "fullName": "Dr. Aigerim Nurlanova",
+    "specialty": "pediatrics",
+    "experienceYears": 9,
+    "room": "102B",
+    "workingDays": ["Mon", "Tue", "Thu", "Fri"],
+    "slotMinutes": 20,
+    "createdAt": "2026-12-15T09:00:00.000Z",
+    "updatedAt": "2026-12-15T09:00:00.000Z"
+  },
+  {
+    "id": "14a0c103-7b31-4c9a-9f11-254165000003",
+    "fullName": "Dr. Timur Kassymov",
+    "specialty": "neurology",
+    "experienceYears": 18,
+    "room": "201",
+    "workingDays": ["Tue", "Thu", "Sat"],
+    "slotMinutes": 45,
+    "createdAt": "2026-12-15T09:15:00.000Z",
+    "updatedAt": "2026-12-15T09:15:00.000Z"
+  },
+  {
+    "id": "14a0c104-7b31-4c9a-9f11-254165000004",
+    "fullName": "Dr. Dana Suleimenova",
+    "specialty": "dermatology",
+    "experienceYears": 7,
+    "room": "204",
+    "workingDays": ["Mon", "Tue", "Wed", "Fri"],
+    "slotMinutes": 25,
+    "createdAt": "2026-12-15T09:45:00.000Z",
+    "updatedAt": "2026-12-15T09:45:00.000Z"
+  },
+  {
+    "id": "14a0c105-7b31-4c9a-9f11-254165000005",
+    "fullName": "Dr. Yerlan Bekmukhanov",
+    "specialty": "orthopedics",
+    "experienceYears": 22,
+    "room": "208",
+    "workingDays": ["Mon", "Wed", "Thu"],
+    "slotMinutes": 30,
+    "createdAt": "2026-12-16T08:00:00.000Z",
+    "updatedAt": "2026-12-16T08:00:00.000Z"
+  },
+  {
+    "id": "14a0c106-7b31-4c9a-9f11-254165000006",
+    "fullName": "Dr. Madina Tolegenova",
+    "specialty": "general_practice",
+    "experienceYears": 5,
+    "room": "105",
+    "workingDays": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+    "slotMinutes": 15,
+    "createdAt": "2026-12-16T10:20:00.000Z",
+    "updatedAt": "2026-12-16T10:20:00.000Z"
+  },
+  {
+    "id": "14a0c107-7b31-4c9a-9f11-254165000007",
+    "fullName": "Dr. Arman Zhaksylykov",
+    "specialty": "cardiology",
+    "experienceYears": 15,
+    "room": "301",
+    "workingDays": ["Tue", "Wed", "Fri", "Sat"],
+    "slotMinutes": 30,
+    "createdAt": "2026-12-17T07:50:00.000Z",
+    "updatedAt": "2026-12-17T07:50:00.000Z"
+  },
+  {
+    "id": "14a0c108-7b31-4c9a-9f11-254165000008",
+    "fullName": "Dr. Kamila Ospanova",
+    "specialty": "pediatrics",
+    "experienceYears": 11,
+    "room": "305A",
+    "workingDays": ["Mon", "Wed", "Fri", "Sat"],
+    "slotMinutes": 20,
+    "createdAt": "2026-12-17T11:10:00.000Z",
+    "updatedAt": "2026-12-17T11:10:00.000Z"
+  },
+  {
+    "id": "14a0c109-7b31-4c9a-9f11-254165000009",
+    "fullName": "Dr. Ruslan Akhmetov",
+    "specialty": "general_practice",
+    "experienceYears": 14,
+    "room": "110",
+    "workingDays": ["Tue", "Thu", "Fri", "Sat"],
+    "slotMinutes": 20,
+    "createdAt": "2026-12-18T08:40:00.000Z",
+    "updatedAt": "2026-12-18T08:40:00.000Z"
+  },
+  {
+    "id": "14a0c110-7b31-4c9a-9f11-254165000010",
+    "fullName": "Dr. Saule Abdrakhmanova",
+    "specialty": "neurology",
+    "experienceYears": 26,
+    "room": "402",
+    "workingDays": ["Mon", "Tue", "Thu"],
+    "slotMinutes": 40,
+    "createdAt": "2026-12-18T13:05:00.000Z",
+    "updatedAt": "2026-12-18T13:05:00.000Z"
+  }
+]

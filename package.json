@@ -1,0 +1,20 @@
+{
+  "name": "web-tehlology-assignment-2",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Assignment 2: Express 5 MVC application for Clinic Appointments (Variant 14)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "bundle": "node scripts/create-bundle.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.1.0"
+  }
+}

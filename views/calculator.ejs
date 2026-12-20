@@ -1,0 +1,118 @@
+<%- include('partials/header') %>
+
+<section class="page-heading">
+  <p class="eyebrow">A1 Feature Integrated in Express 5 · Variant <%= student.variant %></p>
+  <h1>BMI &amp; Healthy Weight Range Calculator</h1>
+  <p class="muted">Calculates Body Mass Index, adult WHO classification, and healthy weight range.</p>
+</section>
+
+<section class="card form-card">
+  <% const calcErrorKeys = Object.keys(errors || {}); %>
+  <% if (calcErrorKeys.length > 0) { %>
+    <div class="alert alert-error" role="alert">
+      <h2>Please correct the following input(s):</h2>
+      <ul>
+        <% for (const key of calcErrorKeys) { %>
+          <li><strong><%= schema[key] ? schema[key].label : key %>:</strong> <%= errors[key] %></li>
+        <% } %>
+      </ul>
+    </div>
+  <% } %>
+
+  <form method="get" action="/calculator" class="resource-form">
+    <div class="form-grid-three">
+      <div class="form-field <%= errors.weight ? 'has-error' : '' %>">
+        <label for="calc-weight">Weight (kg) *</label>
+        <input
+          id="calc-weight"
+          name="weight"
+          type="number"
+          required
+          min="<%= schema.weight.min %>"
+          max="<%= schema.weight.max %>"
+          step="any"
+          placeholder="e.g. 70"
+          value="<%= values.weight %>"
+        >
+        <span class="field-hint">1 to 500 kg</span>
+        <% if (errors.weight) { %>
+          <span class="field-error"><%= errors.weight %></span>
+        <% } %>
+      </div>
+
+      <div class="form-field <%= errors.height ? 'has-error' : '' %>">
+        <label for="calc-height">Height (cm) *</label>
+        <input
+          id="calc-height"
+          name="height"
+          type="number"
+          required
+          min="<%= schema.height.min %>"
+          max="<%= schema.height.max %>"
+          step="any"
+          placeholder="e.g. 175"
+          value="<%= values.height %>"
+        >
+        <span class="field-hint">50 to 250 cm</span>
+        <% if (errors.height) { %>
+          <span class="field-error"><%= errors.height %></span>
+        <% } %>
+      </div>
+
+      <div class="form-field <%= errors.age ? 'has-error' : '' %>">
+        <label for="calc-age">Age (years) *</label>
+        <input
+          id="calc-age"
+          name="age"
+          type="number"
+          required
+          min="<%= schema.age.min %>"
+          max="<%= schema.age.max %>"
+          step="1"
+          placeholder="e.g. 20"
+          value="<%= values.age %>"
+        >
+        <span class="field-hint">Integer 0 to 120</span>
+        <% if (errors.age) { %>
+          <span class="field-error"><%= errors.age %></span>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <button type="submit" class="btn btn-primary">Calculate BMI</button>
+      <a href="/calculator" class="btn btn-outline">Clear</a>
+    </div>
+  </form>
+</section>
+
+<% if (result) { %>
+  <section class="card bmi-result-card" aria-live="polite">
+    <div class="bmi-header">
+      <span class="badge <%= categoryInfo.badgeClass %>"><%= categoryInfo.label %></span>
+      <span class="muted">Input: <%= input.weight %> kg · <%= input.height %> cm · age <%= input.age %></span>
+    </div>
+
+    <p class="bmi-score">BMI <%= result.bmi.toFixed(1) %></p>
+
+    <% if (result.healthyWeightKg) { %>
+      <p class="lead">
+        Healthy adult weight range for <%= input.height %> cm:
+        <strong><%= result.healthyWeightKg.min %> – <%= result.healthyWeightKg.max %> kg</strong>
+      </p>
+    <% } %>
+
+    <% if (result.message) { %>
+      <p class="muted"><%= result.message %></p>
+    <% } %>
+
+    <p class="muted">
+      JSON API equivalent:
+      <a href="/api/calculate?weight=<%= encodeURIComponent(input.weight) %>&amp;height=<%= encodeURIComponent(input.height) %>&amp;age=<%= encodeURIComponent(input.age) %>">
+        /api/calculate?weight=<%= input.weight %>&amp;height=<%= input.height %>&amp;age=<%= input.age %>
+      </a>
+    </p>
+  </section>
+<% } %>
+
+<%- include('partials/footer') %>

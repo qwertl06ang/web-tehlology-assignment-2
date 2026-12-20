@@ -1,0 +1,150 @@
+<%- include('../partials/header') %>
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="<%= cancelUrl %>">&larr; Back</a>
+</nav>
+
+<section class="card form-card">
+  <p class="eyebrow"><%= mode === 'edit' ? 'Update Existing Record' : 'Create New Record' %></p>
+  <h1><%= title %></h1>
+
+  <% const errorKeys = Object.keys(errors || {}); %>
+  <% if (errorKeys.length > 0 || statusError) { %>
+    <div class="alert alert-error" role="alert">
+      <h2>Please correct the following issue(s):</h2>
+      <% if (statusError && errorKeys.length === 0) { %>
+        <p><%= statusError %></p>
+      <% } %>
+      <% if (errorKeys.length > 0) { %>
+        <ul>
+          <% for (const key of errorKeys) { %>
+            <li><strong><%= schema[key] ? schema[key].label : key %>:</strong> <%= errors[key] %></li>
+          <% } %>
+        </ul>
+      <% } %>
+    </div>
+  <% } %>
+
+  <form method="post" action="<%= actionUrl %>" class="resource-form">
+    <div class="form-grid-two">
+      <div class="form-field <%= errors.fullName ? 'has-error' : '' %>">
+        <label for="fullName">Full name *</label>
+        <input
+          id="fullName"
+          name="fullName"
+          type="text"
+          required
+          minlength="<%= schema.fullName.min %>"
+          maxlength="<%= schema.fullName.max %>"
+          placeholder="e.g. Dr. Aigerim Nurlanova"
+          value="<%= values.fullName %>"
+        >
+        <span class="field-hint">2 to 120 characters</span>
+        <% if (errors.fullName) { %>
+          <span class="field-error"><%= errors.fullName %></span>
+        <% } %>
+      </div>
+
+      <div class="form-field <%= errors.specialty ? 'has-error' : '' %>">
+        <label for="specialty">Specialty *</label>
+        <select id="specialty" name="specialty" required>
+          <option value="">Select a specialty...</option>
+          <% for (const key of specialties) { %>
+            <option value="<%= key %>" <%= values.specialty === key ? 'selected' : '' %>>
+              <%= specialtyLabels[key] %>
+            </option>
+          <% } %>
+        </select>
+        <span class="field-hint">Required clinic department</span>
+        <% if (errors.specialty) { %>
+          <span class="field-error"><%= errors.specialty %></span>
+        <% } %>
+      </div>
+
+      <div class="form-field <%= errors.room ? 'has-error' : '' %>">
+        <label for="room">Room number (unique) *</label>
+        <input
+          id="room"
+          name="room"
+          type="text"
+          required
+          minlength="<%= schema.room.min %>"
+          maxlength="<%= schema.room.max %>"
+          pattern="[A-Za-z0-9-]+"
+          placeholder="e.g. 302B"
+          value="<%= values.room %>"
+        >
+        <span class="field-hint">Letters, digits or hyphens; must not duplicate another doctor's room</span>
+        <% if (errors.room) { %>
+          <span class="field-error"><%= errors.room %></span>
+        <% } %>
+      </div>
+
+      <div class="form-field <%= errors.experienceYears ? 'has-error' : '' %>">
+        <label for="experienceYears">Experience (years) *</label>
+        <input
+          id="experienceYears"
+          name="experienceYears"
+          type="number"
+          required
+          min="<%= schema.experienceYears.min %>"
+          max="<%= schema.experienceYears.max %>"
+          step="1"
+          value="<%= values.experienceYears %>"
+        >
+        <span class="field-hint">Whole integer from 0 to 60</span>
+        <% if (errors.experienceYears) { %>
+          <span class="field-error"><%= errors.experienceYears %></span>
+        <% } %>
+      </div>
+
+      <div class="form-field <%= errors.slotMinutes ? 'has-error' : '' %>">
+        <label for="slotMinutes">Slot duration (minutes) *</label>
+        <input
+          id="slotMinutes"
+          name="slotMinutes"
+          type="number"
+          required
+          min="<%= schema.slotMinutes.min %>"
+          max="<%= schema.slotMinutes.max %>"
+          step="1"
+          value="<%= values.slotMinutes %>"
+        >
+        <span class="field-hint">Whole integer from 10 to 60 minutes</span>
+        <% if (errors.slotMinutes) { %>
+          <span class="field-error"><%= errors.slotMinutes %></span>
+        <% } %>
+      </div>
+    </div>
+
+    <fieldset class="checkbox-fieldset <%= errors.workingDays ? 'has-error' : '' %>">
+      <legend>Working days * (choose 1 to 6 days)</legend>
+      <div class="checkbox-grid">
+        <% for (const day of weekdays) { %>
+          <label for="day-<%= day %>" class="checkbox-pill">
+            <input
+              id="day-<%= day %>"
+              type="checkbox"
+              name="workingDays"
+              value="<%= day %>"
+              <%= Array.isArray(values.workingDays) && values.workingDays.includes(day) ? 'checked' : '' %>
+            >
+            <span><%= day %></span>
+          </label>
+        <% } %>
+      </div>
+      <% if (errors.workingDays) { %>
+        <span class="field-error"><%= errors.workingDays %></span>
+      <% } %>
+    </fieldset>
+
+    <div class="action-row">
+      <button type="submit" class="btn btn-primary">
+        <%= mode === 'edit' ? 'Save Changes' : 'Create Doctor' %>
+      </button>
+      <a href="<%= cancelUrl %>" class="btn btn-outline">Cancel</a>
+    </div>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

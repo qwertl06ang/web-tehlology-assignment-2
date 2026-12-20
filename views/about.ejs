@@ -1,0 +1,42 @@
+<%- include('partials/header') %>
+
+<section class="page-heading">
+  <p class="eyebrow">Project &amp; Student Identity</p>
+  <h1>About This Application</h1>
+</section>
+
+<section class="grid-two">
+  <article class="card">
+    <h2>Student &amp; Variant</h2>
+    <dl class="detail-grid">
+      <dt>Full Name</dt>
+      <dd><%= student.name %></dd>
+      <dt>Student ID</dt>
+      <dd><%= student.studentId %></dd>
+      <dt>Group</dt>
+      <dd><%= student.group %></dd>
+      <dt>Variant</dt>
+      <dd>Variant <%= student.variant %></dd>
+      <dt>Domain</dt>
+      <dd><%= student.domain %></dd>
+      <dt>Main Resource</dt>
+      <dd>Doctor (<code>/doctors</code>, <code>/api/doctors</code>)</dd>
+    </dl>
+  </article>
+
+  <article class="card">
+    <h2>MVC Architecture &amp; Business Rule</h2>
+    <p>
+      Built on <strong>Express 5</strong> and <strong>EJS</strong> with strict separation between routes, controllers, services, and the JSON repository (<code>fs/promises</code>).
+    </p>
+    <p>
+      <strong>Domain Business Rule (409 Conflict):</strong> Each clinic consultation room number (<code>room</code>, normalized case-insensitively) can be assigned to only one doctor at a time. Creating or updating a doctor with an occupied room returns HTTP <code>409 Conflict</code>.
+    </p>
+    <div class="action-row">
+      <a href="/doctors" class="btn btn-primary">View Doctors</a>
+      <a href="/calculator" class="btn btn-outline">BMI Calculator</a>
+    </div>
+  </article>
+</section>
+
+<%- include('partials/footer') %>

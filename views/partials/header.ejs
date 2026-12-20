@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> — Variant <%= student.variant %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-badge">V<%= student.variant %></span>
+        <span><%= student.domain %></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/doctors">Doctors</a>
+        <a href="/doctors/new" class="nav-cta">+ Add Doctor</a>
+        <a href="/calculator">BMI Calculator</a>
+        <a href="/about">About</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container main-content">

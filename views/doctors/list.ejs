@@ -1,0 +1,144 @@
+<%- include('../partials/header') %>
+
+<section class="page-heading heading-split">
+  <div>
+    <p class="eyebrow">Main Resource · Variant <%= student.variant %></p>
+    <h1>Clinic Doctors Directory</h1>
+    <p class="muted">Showing <%= doctors.length %> of <%= totalItems %> matching doctor(s) · Page <%= page %> of <%= totalPages %></p>
+  </div>
+  <div>
+    <a href="/doctors/new" class="btn btn-primary">+ Add New Doctor</a>
+  </div>
+</section>
+
+<% if (flashMessage) { %>
+  <div class="alert alert-success" role="status">
+    <%= flashMessage %>
+  </div>
+<% } %>
+
+<section class="card filter-card" aria-label="Search, filter and sort doctors">
+  <form method="get" action="/doctors" class="filter-form">
+    <div class="form-field">
+      <label for="filter-q">Search (name or room)</label>
+      <input id="filter-q" name="q" type="search" placeholder="e.g. Aliakbar or 101A" value="<%= filters.q %>">
+    </div>
+
+    <div class="form-field">
+      <label for="filter-specialty">Specialty</label>
+      <select id="filter-specialty" name="specialty">
+        <option value="">All specialties</option>
+        <% for (const key of specialties) { %>
+          <option value="<%= key %>" <%= filters.specialty === key ? 'selected' : '' %>>
+            <%= specialtyLabels[key] %>
+          </option>
+        <% } %>
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label for="filter-sort">Sort by</label>
+      <select id="filter-sort" name="sort">
+        <% for (const field of sortFields) { %>
+          <option value="<%= field %>" <%= filters.sort === field ? 'selected' : '' %>>
+            <%= sortFieldLabels[field] %>
+          </option>
+        <% } %>
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label for="filter-order">Order</label>
+      <select id="filter-order" name="order">
+        <option value="asc" <%= filters.order === 'asc' ? 'selected' : '' %>>Ascending</option>
+        <option value="desc" <%= filters.order === 'desc' ? 'selected' : '' %>>Descending</option>
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label for="filter-limit">Per page</label>
+      <select id="filter-limit" name="limit">
+        <% for (const size of [6, 10, 20]) { %>
+          <option value="<%= size %>" <%= Number(filters.limit) === size ? 'selected' : '' %>>
+            <%= size %> items
+          </option>
+        <% } %>
+      </select>
+    </div>
+
+    <div class="filter-actions">
+      <button type="submit" class="btn btn-primary">Apply</button>
+      <a href="/doctors" class="btn btn-outline">Reset</a>
+    </div>
+  </form>
+</section>
+
+<% if (doctors.length === 0) { %>
+  <section class="card empty-state">
+    <h2>No doctors match your current filters</h2>
+    <p class="muted">Try clearing your search query or selecting another specialty.</p>
+    <a href="/doctors" class="btn btn-outline">Clear Filters</a>
+  </section>
+<% } else { %>
+  <section class="doctors-grid">
+    <% for (const doc of doctors) { %>
+      <article class="card doctor-card">
+        <div class="doctor-card-top">
+          <span class="badge badge-specialty"><%= specialtyLabels[doc.specialty] || doc.specialty %></span>
+          <span class="room-tag">Room <%= doc.room %></span>
+        </div>
+
+        <h2 class="doctor-name">
+          <a href="/doctors/<%= doc.id %>"><%= doc.fullName %></a>
+        </h2>
+
+        <dl class="doctor-meta">
+          <div>
+            <dt>Experience</dt>
+            <dd><%= doc.experienceYears %> yrs</dd>
+          </div>
+          <div>
+            <dt>Slot Duration</dt>
+            <dd><%= doc.slotMinutes %> min</dd>
+          </div>
+        </dl>
+
+        <div class="days-row" aria-label="Working days">
+          <% for (const day of doc.workingDays) { %>
+            <span class="day-chip"><%= day %></span>
+          <% } %>
+        </div>
+
+        <div class="card-actions">
+          <a href="/doctors/<%= doc.id %>" class="btn btn-sm btn-outline">Details</a>
+          <a href="/doctors/<%= doc.id %>/edit" class="btn btn-sm btn-secondary">Edit</a>
+          <form method="post" action="/doctors/<%= doc.id %>/delete" class="inline-form js-delete-form" onsubmit="return confirm('Delete this doctor record?');">
+            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </div>
+      </article>
+    <% } %>
+  </section>
+
+  <nav class="pagination-bar" aria-label="Doctors pagination">
+    <div>
+      <% if (hasPrev) { %>
+        <a href="<%= prevUrl %>" class="btn btn-outline">&larr; Previous</a>
+      <% } else { %>
+        <span class="btn btn-disabled" aria-disabled="true">&larr; Previous</span>
+      <% } %>
+    </div>
+    <p class="pagination-info">
+      Page <strong><%= page %></strong> of <strong><%= totalPages %></strong> (<%= totalItems %> total)
+    </p>
+    <div>
+      <% if (hasNext) { %>
+        <a href="<%= nextUrl %>" class="btn btn-outline">Next &rarr;</a>
+      <% } else { %>
+        <span class="btn btn-disabled" aria-disabled="true">Next &rarr;</span>
+      <% } %>
+    </div>
+  </nav>
+<% } %>
+
+<%- include('../partials/footer') %>

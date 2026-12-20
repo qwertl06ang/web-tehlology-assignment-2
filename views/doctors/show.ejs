@@ -1,0 +1,64 @@
+<%- include('../partials/header') %>
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/doctors">&larr; Back to Doctors Directory</a>
+</nav>
+
+<% if (flashMessage) { %>
+  <div class="alert alert-success" role="status">
+    <%= flashMessage %>
+  </div>
+<% } %>
+
+<article class="card detail-card">
+  <div class="detail-header">
+    <div>
+      <span class="badge badge-specialty"><%= specialtyLabels[doctor.specialty] || doctor.specialty %></span>
+      <h1><%= doctor.fullName %></h1>
+      <p class="muted">Doctor ID: <code><%= doctor.id %></code></p>
+    </div>
+    <div class="action-row">
+      <a href="/doctors/<%= doctor.id %>/edit" class="btn btn-secondary">Edit Doctor</a>
+      <form method="post" action="/doctors/<%= doctor.id %>/delete" class="inline-form js-delete-form" onsubmit="return confirm('Delete this doctor record permanently?');">
+        <button type="submit" class="btn btn-danger">Delete Doctor</button>
+      </form>
+    </div>
+  </div>
+
+  <dl class="detail-grid">
+    <dt>Full Name</dt>
+    <dd><%= doctor.fullName %></dd>
+
+    <dt>Specialty</dt>
+    <dd><%= specialtyLabels[doctor.specialty] || doctor.specialty %> (<code><%= doctor.specialty %></code>)</dd>
+
+    <dt>Consultation Room</dt>
+    <dd><strong><%= doctor.room %></strong></dd>
+
+    <dt>Clinical Experience</dt>
+    <dd><%= doctor.experienceYears %> year(s)</dd>
+
+    <dt>Appointment Slot</dt>
+    <dd><%= doctor.slotMinutes %> minutes</dd>
+
+    <dt>Working Days</dt>
+    <dd>
+      <div class="days-row">
+        <% for (const day of doctor.workingDays) { %>
+          <span class="day-chip"><%= day %></span>
+        <% } %>
+      </div>
+    </dd>
+
+    <dt>Created At</dt>
+    <dd><code><%= doctor.createdAt %></code></dd>
+
+    <dt>Updated At</dt>
+    <dd><code><%= doctor.updatedAt %></code></dd>
+
+    <dt>JSON Endpoint</dt>
+    <dd><a href="/api/doctors/<%= doctor.id %>">/api/doctors/<%= doctor.id %></a></dd>
+  </dl>
+</article>
+
+<%- include('../partials/footer') %>

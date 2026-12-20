@@ -1,0 +1,44 @@
+<%- include('partials/header') %>
+
+<section class="hero-card">
+  <p class="eyebrow">Web Technologies 2 · Assignment 2 · Variant <%= student.variant %></p>
+  <h1>Clinic Appointments &amp; Doctors Directory</h1>
+  <p class="lead">
+    Manage clinic physicians, consultation room assignments, weekly schedules, and appointment slot durations using an Express 5 MVC architecture, alongside the A1 adult BMI &amp; healthy weight calculator.
+  </p>
+  <div class="action-row">
+    <a href="/doctors" class="btn btn-primary">Browse Doctors (<%= totalDoctors %>)</a>
+    <a href="/doctors/new" class="btn btn-secondary">Register New Doctor</a>
+    <a href="/calculator" class="btn btn-outline">Open BMI Calculator</a>
+  </div>
+</section>
+
+<section class="grid-two">
+  <article class="card">
+    <h2>Specialties Overview</h2>
+    <p class="muted">Active clinic specialists persisted in <code>data/doctors.json</code>:</p>
+    <ul class="stat-list">
+      <% for (const [key, label] of Object.entries(specialtyLabels)) { %>
+        <li>
+          <a href="/doctors?specialty=<%= key %>"><%= label %></a>
+          <span class="badge"><%= specialtyCounts[key] || 0 %></span>
+        </li>
+      <% } %>
+    </ul>
+  </article>
+
+  <article class="card">
+    <h2>Quick Links &amp; JSON Endpoints</h2>
+    <p class="muted">Server-rendered pages and read-only JSON APIs share controllers and services:</p>
+    <ul class="link-list">
+      <li><a href="/doctors">GET /doctors</a> — Search, filter, sort &amp; paginated directory</li>
+      <li><a href="/doctors/new">GET /doctors/new</a> — Create doctor form with validation</li>
+      <li><a href="/calculator">GET /calculator</a> — BMI &amp; healthy weight range calculator</li>
+      <li><a href="/about">GET /about</a> — Student, variant &amp; domain details</li>
+      <li><a href="/api/doctors">GET /api/doctors</a> — Read-only JSON doctors list</li>
+      <li><a href="/api/calculate?weight=70&amp;height=175&amp;age=20">GET /api/calculate</a> — JSON BMI calculation</li>
+    </ul>
+  </article>
+</section>
+
+<%- include('partials/footer') %>
